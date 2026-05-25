@@ -1,0 +1,12 @@
+[
+    {
+        "tech_name": "laravel",
+        "tech_url": "to/Laravel/FrontPage",
+        "stack_logo": "to/Laravel/Logo"
+    },
+    {
+        "tech_name": "Svelte",
+        "tech_url": "to/Svelte/FrontPage",
+        "tech_logo": "to/Svelte/Logo"
+    }
+]

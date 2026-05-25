@@ -1,0 +1,12 @@
+{
+    "project_name": "name",
+    "project_short_description": "description",
+    "project_stack": [
+        "svelte",
+        "laravel",
+        "livewire"
+    ],
+    "is_active": true,
+    "project_image_url": "spatieMediaLibrary/imageUrl",
+    "project_url": "to/this"
+}
