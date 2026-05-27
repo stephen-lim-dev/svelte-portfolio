@@ -1,12 +1,15 @@
 [
     {
-        "tech_name": "laravel",
-        "tech_url": "to/Laravel/FrontPage",
-        "stack_logo": "to/Laravel/Logo"
+        "media_name": "laravel",
+        "media_url": "to/Laravel/FrontPage",
+        "media_logo": "to/Laravel/Logo",
+        "media_desc": "desc",
+        "category": "tech"
     },
     {
-        "tech_name": "Svelte",
-        "tech_url": "to/Svelte/FrontPage",
-        "tech_logo": "to/Svelte/Logo"
+        "media_name": "svelte",
+        "media_url": "to/svelte/FrontPage",
+        "media_logo": "to/svelte/Logo",
+        "category": "tech"
     }
 ]

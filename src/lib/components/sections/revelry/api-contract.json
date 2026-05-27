@@ -1,0 +1,26 @@
+[
+    {
+        "media_name": "minecraft",
+        "media_url": "to/minecraft/FrontPage",
+        "media_logo": "to/minecraft/Logo",
+        "category": "game"
+    },
+    {
+        "media_name": "terraria",
+        "media_url": "to/terraria/FrontPage",
+        "media_logo": "to/terraria/Logo",
+        "category": "game"
+    },
+    {
+        "media_name": "a state of trance",
+        "media_url": "to/ASOT/FrontPage",
+        "media_logo": "to/ASOT/Logo",
+        "category": "interests"
+    },
+    {
+        "media_name": "state SMP",
+        "media_url": "to/stateSMP/FrontPage",
+        "media_logo": "to/stateSMP/Logo",
+        "category": "interests"
+    }
+]

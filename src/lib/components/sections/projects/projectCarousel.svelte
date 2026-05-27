@@ -4,6 +4,7 @@
 	import Autoplay from 'embla-carousel-autoplay';
 	import { Badge } from '$lib/components/ui/badge/index';
 	import fadeBackground from '$lib/assets/images/fadeBackground.jpg';
+	import Section from '$lib/components/layouts/section/section.svelte';
 
 	let fetchedData = [
 		//to be replaced by a database api call
@@ -37,9 +38,7 @@
 <!--
 - this file controls the project display area in the main page
 -->
-<section
-	class="mb-4 flex min-w-screen flex-col items-center justify-evenly gap-6 border text-center md:flex-row md:text-left"
->
+<Section class="items-center md:flex-row">
 	<h1 class="pt-8 text-4xl font-bold tracking-tight text-foreground md:ps-12 lg:text-5xl">
 		Here's what I've built so far...
 	</h1>
@@ -95,4 +94,4 @@
 			{/each}
 		</Carousel.Content>
 	</Carousel.Root>
-</section>
+</Section>

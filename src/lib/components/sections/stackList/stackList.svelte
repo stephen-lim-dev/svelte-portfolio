@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Section from '$lib/components/layouts/section/section.svelte';
 	import * as Avatar from '$lib/components/ui/avatar';
 	import AvatarImage from '$lib/components/ui/avatar/avatar-image.svelte';
 	import { Media } from '$lib/components/ui/item';
@@ -74,7 +75,7 @@
 	let medium = new MediaQuery('min-width: 48rem');
 </script>
 
-<section class="my-4 flex min-w-screen flex-col gap-6 border pb-4 text-center md:text-left">
+<Section>
 	<h1 class="self-center pt-8 text-xl font-bold tracking-tight text-foreground md:ps-12">
 		I work using these amazing tools and frameworks...
 	</h1>
@@ -103,4 +104,4 @@
 			</div>
 		{/each}
 	</div>
-</section>
+</Section>
