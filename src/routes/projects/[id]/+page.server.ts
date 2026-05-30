@@ -8,7 +8,9 @@ export async function entries() {
 
     if (error) return [];
 
-    return data;
+    return data.map(project => ({
+        id: String(project.id)
+    }));
 }
 
 export async function load({ params }) {
