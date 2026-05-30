@@ -78,7 +78,7 @@
 <Separator></Separator>
 <Banner
 	subText="Progressions, progressions..."
-	backgroundImage="https://i.ytimg.com/vi/sVbEyFZKgqk/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBn3BTkVN2JNwttDCB17MW1iQA-QA"
+	backgroundImage="/phpTheRightWay.webp"
 	width="35"
 	linearTo="r"
 >

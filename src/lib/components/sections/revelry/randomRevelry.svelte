@@ -11,7 +11,6 @@
 	import * as Avatar from '$lib/components/ui/avatar';
 
 	let { data } = $props();
-	console.log(data);
 
 	let hasMouse = new MediaQuery('(hover: hover) and (pointer: fine)');
 	//basically media query for interactions, if person has mouse, output true

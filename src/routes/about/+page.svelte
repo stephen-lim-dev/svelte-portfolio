@@ -6,6 +6,10 @@
 	let { data } = $props();
 </script>
 
+<svelte:head>
+	<title>About Myself</title>
+</svelte:head>
+
 <QuestionAnswer />
 <Separator></Separator>
 <RandomRevelry data={data.media} />

@@ -8,6 +8,10 @@
 	let { data } = $props();
 </script>
 
+<svelte:head>
+	<title>Landing Page: Stephen's Portfolio</title>
+</svelte:head>
+
 <!--TODO: Landing page
 	because they need to see your page first
 	oh and actually design something sane, thanks

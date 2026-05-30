@@ -36,11 +36,7 @@
 		></div>
 		<div class="relative z-10 flex justify-center p-8 md:justify-start">
 			<Avatar.Root class="h-48 w-48">
-				<Avatar.Image
-					src="https://scontent.fmnl30-3.fna.fbcdn.net/v/t39.30808-1/488469912_1834915470659762_1467854385909483535_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=108&ccb=1-7&_nc_sid=1d2534&_nc_eui2=AeFhRo6pJ1HM0NQKEs0h0cW1SG3E-20JXgxIbcT7bQleDGhi4fEni1enwtMYpFhwPIR5stqRHFVngD2UwoCZDICU&_nc_ohc=L8emIPdX0qoQ7kNvwFSEHan&_nc_oc=AdrucRwO8aaahOF50XnffBLXKof2EdnX9BcNqCZia18-eEPWXJRpWdEmpdFylcgzYwk&_nc_zt=24&_nc_ht=scontent.fmnl30-3.fna&_nc_gid=t7BKxyYwP3b80lIO-mlPhw&_nc_ss=7b2a8&oh=00_Af6LiU4oVXRxHdHu3QLBoZQBU4fEQKW7tKGbhiTTmZRZDg&oe=6A19B325"
-					alt="Profile Bearer"
-					class="border-4 border-accent"
-				/>
+				<Avatar.Image src="/pfp.webp" alt="Profile Bearer" class="border-4 border-accent" />
 				<Avatar.Fallback>Loading...</Avatar.Fallback>
 			</Avatar.Root>
 		</div>

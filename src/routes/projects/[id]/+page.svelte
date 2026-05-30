@@ -17,6 +17,10 @@
 	});
 </script>
 
+<svelte:head>
+	<title>Overview of {project.project_name}</title>
+</svelte:head>
+
 <Section class="grid! grid-cols-1 gap-4 border md:grid-cols-2">
 	<div class="flex flex-col gap-4">
 		<img src={project.project_preview_url} alt="Preview of {project.project_name}." />

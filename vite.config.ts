@@ -7,10 +7,13 @@ export default defineConfig({
     ssr: {
         noExternal: ['bits-ui']
     },
+    optimizeDeps: {
+        include: ['valibot']
+    },
 
-    build: {
-        rollupOptions: {
-            external: ['valibot']
-        }
-    }
+    // build: {
+    //     rollupOptions: {
+    //         external: ['valibot']
+    //     }
+    // }
 });

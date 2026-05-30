@@ -9,7 +9,6 @@
 	import { MediaQuery } from 'svelte/reactivity';
 
 	let { data } = $props();
-	console.log(data);
 	let hasMouse = new MediaQuery('(hover: hover) and (pointer: fine)');
 	let fetchedContactData = [
 		{
@@ -32,6 +31,10 @@
 		}
 	];
 </script>
+
+<svelte:head>
+	<title>Contact Details</title>
+</svelte:head>
 
 <PrimaryContacts />
 <Section class="items-center">
