@@ -25,6 +25,19 @@
 	<div class="flex flex-col gap-4">
 		<img src={project.project_preview_url} alt="Preview of {project.project_name}." />
 		<p class="text-sm text-muted-foreground">Preview of {project.project_name}.</p>
+		<Separator class="my-2"></Separator>
+		{#if project.project_url}
+			<p class="text-muted-foreground italic">
+				Check it out at: <a href={project.project_url}>
+					<span class="cursor-pointer underline">{project.project_url}</span>
+				</a>
+			</p>
+		{/if}
+		<p class="text-muted-foreground italic">
+			Check out the source code at: <a href={project.project_repo}>
+				<span class="cursor-pointer underline">{project.project_repo}</span>
+			</a>
+		</p>
 	</div>
 	<div class="flex flex-col">
 		<h1 class="text-2xl">{project.project_name}</h1>

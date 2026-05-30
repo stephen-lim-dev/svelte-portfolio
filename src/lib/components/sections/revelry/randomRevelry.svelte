@@ -75,13 +75,15 @@
 	<div class="mx-16 flex grow flex-wrap justify-center gap-8 md:gap-4">
 		{#each fetchedGameData as gamelings}
 			<div class="flex h-24 flex-col items-center justify-center gap-2 md:flex-row">
-				<div class={['flex h-24 w-24 items-center justify-center rounded-[4rem] border p-4']}>
-					<img
-						src={gamelings.media_logo}
-						class="bg-backgound h-16 w-16 object-contain shadow-sm"
-						alt=""
-					/>
-				</div>
+				<a href={gamelings.media_url}>
+					<div class={['flex h-24 w-24 items-center justify-center rounded-[4rem] border p-4']}>
+						<img
+							src={gamelings.media_logo}
+							class="bg-backgound h-16 w-16 object-contain shadow-sm"
+							alt=""
+						/>
+					</div>
+				</a>
 			</div>
 		{/each}
 	</div>

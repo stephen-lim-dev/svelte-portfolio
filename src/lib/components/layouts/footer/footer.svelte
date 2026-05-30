@@ -13,14 +13,14 @@
 		</div>
 		<div class="flex gap-6">
 			<a
-				href="https://github.com"
+				href="https://github.com/stephen-lim-dev"
 				target="_blank"
 				class="text-sm text-muted-foreground transition-colors hover:text-primary"
 			>
 				GitHub
 			</a>
 			<a
-				href="https://linkedin.com"
+				href="https://www.linkedin.com/in/stephen-lim-dev/"
 				target="_blank"
 				class="text-sm text-muted-foreground transition-colors hover:text-primary"
 			>
