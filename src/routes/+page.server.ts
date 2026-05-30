@@ -1,6 +1,6 @@
 import { supabase } from "$lib/deployment/supabaseClient";
 
-export const prerender = false;
+export const prerender = true;
 export async function load() {
     const mediaPromise = supabase.from('media').select('*').eq('category', 'Technology');
     const projectsPromise = supabase.from('projects').select('*');
