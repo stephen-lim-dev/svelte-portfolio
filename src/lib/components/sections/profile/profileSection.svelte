@@ -2,7 +2,6 @@
 	import { onMount } from 'svelte';
 	import * as Avatar from '$lib/components/ui/avatar';
 	import fadeBackground from '$lib/assets/images/fadeBackground.jpg';
-	import { PUBLIC_PORTFOLIO_OWNER_NAME, PUBLIC_PORTFOLIO_NICKS } from '$env/static/public';
 	import Section from '$lib/components/layouts/section/section.svelte';
 	import Skeleton from '$lib/components/ui/skeleton/skeleton.svelte';
 
@@ -22,7 +21,6 @@
 			sessionQuote = quotes[quotePicker];
 		}
 	});
-	let [nick1, nick2] = PUBLIC_PORTFOLIO_NICKS.split(',');
 </script>
 
 <!--
@@ -43,17 +41,17 @@
 					alt="Profile Bearer"
 					class="border-4 border-accent"
 				/>
-				<Avatar.Fallback>SL</Avatar.Fallback>
+				<Avatar.Fallback>Loading...</Avatar.Fallback>
 			</Avatar.Root>
 		</div>
 	</div>
 	<div class="mx-4 min-w-0 flex-1 pt-4 md:ml-8 md:pt-8">
 		<h1 class="text-4xl font-bold tracking-tight text-foreground lg:text-5xl">
-			Hi, I'm <span class="text-primary">{PUBLIC_PORTFOLIO_OWNER_NAME}</span>
+			Hi, I'm <span class="text-primary">Stephen Lim</span>
 		</h1>
 		<p class="pb-4 text-sm text-muted-foreground">
-			...also goes by <span class="font-serif text-accent-foreground">{nick1}</span> and
-			<span class="font-serif text-accent-foreground">{nick2}</span>
+			...also goes by <span class="font-serif text-accent-foreground">Terra</span> and
+			<span class="font-serif text-accent-foreground">TerraDreams</span>
 		</p>
 		<p class="max-w-xl text-lg text-foreground">
 			A Backend-focused developer specializing in <span class="font-mono">Svelte</span>
@@ -80,14 +78,14 @@
 				/></svg
 			>
 			<div class="flex min-h-24 min-w-full flex-col justify-between">
-				<p class="italic">
+				<div class="flex flex-col items-center italic">
 					{#if sessionQuote === ''}
-						<Skeleton class="h-4 w-lg"></Skeleton>
-						<Skeleton class="h-4 w-md"></Skeleton>
+						<Skeleton class="mb-2 h-4 w-32 md:w-lg"></Skeleton>
+						<Skeleton class="h-4 w-16 md:w-md"></Skeleton>
 					{:else}
 						{sessionQuote ?? 'Say it with me. Not. Even. Close.'}
 					{/if}
-				</p>
+				</div>
 				<p class="md:text-end">- Technoblade, Minecraft Content Creator</p>
 			</div>
 		</blockquote>

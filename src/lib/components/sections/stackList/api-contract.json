@@ -11,5 +11,13 @@
         "media_url": "to/svelte/FrontPage",
         "media_logo": "to/svelte/Logo",
         "category": "tech"
+    },
+    {
+        "media_name": "minecraft",
+        "media_url": "to/minecraft/FrontPage",
+        "media_logo": "to/minecraft/Logo",
+        "media_desc": "desc",
+        "extra": "desc",
+        "category": "game"
     }
 ]

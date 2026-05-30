@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { PUBLIC_PORTFOLIO_OWNER_NAME } from '$env/static/public';
 	const currentYear = new Date().getFullYear();
 </script>
 
@@ -7,10 +6,10 @@
 	<div class="mx-auto flex max-w-4xl flex-col items-center justify-between gap-4 px-4 md:flex-row">
 		<div class="space-y-1">
 			<p class="text-sm font-medium text-foreground">
-				{PUBLIC_PORTFOLIO_OWNER_NAME}&copy;{currentYear}
+				Stephen Lim&copy;{currentYear}
 			</p>
 			<p class="text-xs text-muted-foreground">Built with SvelteKit & Tailwind v4.</p>
-			<p class="text-xs text-muted-foreground">Powered by Laravel API.</p>
+			<p class="text-xs text-muted-foreground">Powered by Vercel & Supabase.</p>
 		</div>
 		<div class="flex gap-6">
 			<a

@@ -5,6 +5,7 @@
 	import ProjectCarousel from '$lib/components/sections/projects/projectCarousel.svelte';
 	import StackList from '$lib/components/sections/stackList/stackList.svelte';
 	import Separator from '$lib/components/ui/separator/separator.svelte';
+	let { data } = $props();
 </script>
 
 <!--TODO: Landing page
@@ -14,8 +15,8 @@
 
 <ProfileSection />
 <Separator class="my-4" />
-<ProjectCarousel />
+<ProjectCarousel data={data.projects} />
 <Separator class="my-4" />
-<StackList />
+<StackList data={data.media} />
 <Separator class="my-4" />
 <PrimaryContacts />

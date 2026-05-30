@@ -3,9 +3,14 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-     plugins: [tailwindcss(), sveltekit()],
-     ssr: {
+    plugins: [tailwindcss(), sveltekit()],
+    ssr: {
         noExternal: ['bits-ui']
-    }
+    },
 
-    });
+    build: {
+        rollupOptions: {
+            external: ['valibot']
+        }
+    }
+});

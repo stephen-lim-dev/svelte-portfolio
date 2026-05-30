@@ -10,46 +10,14 @@
 	import * as Popover from '$lib/components/ui/popover';
 	import * as Avatar from '$lib/components/ui/avatar';
 
+	let { data } = $props();
+	console.log(data);
+
 	let hasMouse = new MediaQuery('(hover: hover) and (pointer: fine)');
 	//basically media query for interactions, if person has mouse, output true
 
-	let fetchedGameData = [
-		{
-			media_name: 'minecraft',
-			media_url: 'to/minecraft/FrontPage',
-			media_logo: 'to/minecraft/Logo',
-			media_desc: 'desc',
-			extra: 'desc',
-			category: 'game'
-		},
-		{
-			media_name: 'terraria',
-			media_url: 'to/terraria/FrontPage',
-			media_logo: 'to/terraria/Logo',
-			media_desc: 'desc',
-			extra: 'desc',
-			category: 'game'
-		}
-	];
-	let fetchedInterestsData = [
-		{
-			media_name: 'a state of trance',
-			media_url: 'https://www.astateoftrance.com/home/',
-			media_logo:
-				'https://d1yjjnpx0p53s8.cloudfront.net/styles/logo-thumbnail/s3/022011/a_state_of_trance.png?itok=RPW_YPvk',
-			media_desc: 'Trance Radio Show from the Netherlands',
-			extra: 'https://i.ytimg.com/vi/EFLTCTcv7Ac/hqdefault.jpg',
-			category: 'interests'
-		},
-		{
-			media_name: 'state SMP',
-			media_url: 'to/stateSMP/FrontPage',
-			media_logo: 'to/stateSMP/Logo',
-			media_desc: 'desc',
-			extra: 'https://i.ytimg.com/vi/EFLTCTcv7Ac/hqdefault.jpg',
-			category: 'interests'
-		}
-	];
+	let fetchedGameData = data.filter((game) => game.category === 'Game');
+	let fetchedInterestsData = data.filter((interest) => interest.category === 'Interest');
 </script>
 
 <Section class=" flex-row items-center justify-center gap-2 border-y md:text-center!">
@@ -145,7 +113,7 @@
 						{#if hasMouse.current === true}
 							<HoverCard.Root>
 								<HoverCard.Trigger target="_blank" class="w-1/3">
-									<img src={interests.extra} alt="" srcset="" class="h-8 md:h-16" />
+									<img src={interests.extra} alt="" srcset="" class="m-auto max-h-48" />
 								</HoverCard.Trigger>
 								<HoverCard.Content>
 									<div class="flex justify-between space-x-4">
@@ -163,8 +131,8 @@
 							</HoverCard.Root>
 						{:else}
 							<Popover.Root>
-								<Popover.Trigger class="w-1/3">
-									<img src={interests.extra} alt="" srcset="" class="h-8 md:h-16" />
+								<Popover.Trigger class="">
+									<img src={interests.extra} alt="" srcset="" class="m-auto" />
 								</Popover.Trigger>
 								<Popover.Content>
 									<div class="flex flex-col justify-between space-x-4">

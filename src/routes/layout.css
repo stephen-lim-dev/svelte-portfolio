@@ -42,7 +42,7 @@
 	--sidebar-border: oklch(0.9288 0.0126 255.5078);
 	--sidebar-ring: oklch(0.6959 0.1491 162.4796);
 	--font-heading: 'Inter Variable', sans-serif;
-	--font-sans: 'Raleway', ui-sans-serif, sans-serif, system-ui;
+	--font-sans: "Raleway Variable", ui-sans-serif, sans-serif, system-ui;
 	--font-serif: 'Georgia', serif;
 	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
 	--radius: 0.75rem;
@@ -64,7 +64,7 @@
 	--spacing: 0.25rem;
 }
 
-.dark {
+:root.dark {
 	--background: oklch(0.0803 0.0427 300.6304);
 	--foreground: oklch(0.9841 0.0189 200.8730);
 	--card: oklch(0.1283 0.0399 293.5946);
@@ -98,7 +98,7 @@
 	--sidebar-border: oklch(0.2573 0.0861 281.2883);
 	--sidebar-ring: oklch(0.6268 0.2325 303.9004);
 	--font-heading: 'Inter Variable', sans-serif;
-	--font-sans: 'Raleway', ui-sans-serif, sans-serif, system-ui;
+	--font-sans: "Raleway Variable", ui-sans-serif, sans-serif, system-ui;
 	--font-serif: Georgia, serif;
 	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
 	--radius: 0.75rem;
