@@ -7,6 +7,8 @@
 	import { type SuperValidated, type Infer, superForm } from 'sveltekit-superforms';
 	import { zod4Client } from 'sveltekit-superforms/adapters';
 	import Terminal from '@lucide/svelte/icons/terminal';
+	import { Turnstile } from 'svelte-turnstile';
+	import { PUBLIC_TURNSTILE_SITE_KEY } from '$env/static/public';
 
 	import Section from '$lib/components/layouts/section/section.svelte';
 	import Separator from '$lib/components/ui/separator/separator.svelte';
@@ -21,6 +23,8 @@
 
 	let charCount = $derived($formData.message.length);
 
+	let showCaptcha = $state(true);
+
 	$effect(() => {
 		if ($message) {
 			const timer = setTimeout(() => {
@@ -28,6 +32,11 @@
 			}, 10000);
 
 			return () => clearTimeout(timer);
+		}
+
+		if ($message?.status === 'error') {
+			showCaptcha = false;
+			setTimeout(() => (showCaptcha = true), 0);
 		}
 	});
 </script>
@@ -98,6 +107,13 @@
 		</Form.Field>
 		<Separator class="my-2 "></Separator>
 		<Form.Button class="ml-auto rounded-xl!">Submit</Form.Button>
+		<Separator class="my-2"></Separator>
+		{#if showCaptcha}
+			<div class="captcha-container">
+				<Turnstile siteKey={PUBLIC_TURNSTILE_SITE_KEY} theme="auto" />
+			</div>
+		{/if}
+		<Separator class="my-2"></Separator>
 		<Form.Field {form} name="email" class="absolute -left-64">
 			<Form.Control>
 				{#snippet children({ props })}

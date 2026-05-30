@@ -1,4 +1,5 @@
 import type { PageServerLoad, Actions } from './$types';
+import { TURNSTILE_SECRET_KEY } from '$env/static/private';
 import { fail } from '@sveltejs/kit';
 import { superValidate, message } from 'sveltekit-superforms';
 import { formSchema } from './schema';
@@ -15,11 +16,33 @@ export const load: PageServerLoad = async () => {
 export const actions: Actions = {
     default: async (event) => {
         const rawFormData = await event.request.formData();
+        const token = rawFormData.get('cf-turnstile-response')?.toString();
 
         const form = await superValidate(rawFormData, zod4(formSchema));
         if (!form.valid) {
             console.log("Zod Validation Failed:", form.errors);
             return fail(400, message(form, { status: 'error', text: 'Validation failed.' }));
+        }
+
+        if (!token) {
+            return fail(400, message(form, { status: 'error', message: "Security token missing." }));
+        }
+
+        const verifyResponse = await fetch(
+            'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+            {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({
+                    secret: TURNSTILE_SECRET_KEY,
+                    response: token,
+                })
+            }
+        )
+
+        const outcome = await verifyResponse.json();
+        if (!outcome.success) {
+            return fail(400, message(form, { status: 'error', message: "Security check failed." }));
         }
 
         if (rawFormData.get('email')) {
