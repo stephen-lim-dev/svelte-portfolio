@@ -13,7 +13,10 @@
 		media_logo,
 		extra = '',
 		category,
-		popoverOnly = false
+		popoverOnly = false,
+		useExtra = false,
+		darkInvert = false,
+		lightInvert = false
 	} = $props();
 	let hasMouse = new MediaQuery('(hover: hover) and (pointer: fine)');
 	let mediaInitials = $derived(
@@ -28,7 +31,12 @@
 {#if hasMouse.current === true && popoverOnly === false}
 	<HoverCard.Root openDelay={150} closeDelay={300}>
 		<HoverCard.Trigger target="_blank" class="w-1/3">
-			<img src={media_logo} alt="" srcset="" class="m-auto max-h-48" />
+			<img
+				src={useExtra ? extra : media_logo}
+				alt=""
+				srcset=""
+				class="m-auto h-16 {darkInvert ? 'dark:invert' : ''} {lightInvert ? 'invert' : ''}"
+			/>
 		</HoverCard.Trigger>
 		<HoverCard.Content>
 			<div class="flex justify-between space-x-4">
@@ -49,7 +57,12 @@
 {:else}
 	<Popover.Root>
 		<Popover.Trigger class="">
-			<img src={media_logo} alt="" srcset="" class="m-auto" />
+			<img
+				src={useExtra ? extra : media_logo}
+				alt=""
+				srcset=""
+				class="m-auto h-16 {darkInvert ? 'dark:invert' : ''} {lightInvert ? 'invert' : ''}"
+			/>
 		</Popover.Trigger>
 		<Popover.Content>
 			<div class="flex flex-col justify-between space-x-4">

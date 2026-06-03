@@ -66,7 +66,7 @@
 	<h1 class="text-center font-mono text-xl">
 		Have any questions, thoughts, tea, or just wanting to check on the site owner?
 	</h1>
-	<form method="POST" class="w-3/4" use:enhance id="sendMessage">
+	<form method="POST" class="flex w-3/4 flex-col" use:enhance id="sendMessage">
 		<Form.Field {form} name="message">
 			<Form.Control>
 				{#snippet children({ props })}
@@ -110,7 +110,7 @@
 		<Separator class="my-2"></Separator>
 		{#if showCaptcha}
 			<div class="captcha-container">
-				<Turnstile siteKey={PUBLIC_TURNSTILE_SITE_KEY} theme="auto" />
+				<Turnstile siteKey={PUBLIC_TURNSTILE_SITE_KEY} theme="auto" size="flexible" />
 			</div>
 		{/if}
 		<Separator class="my-2"></Separator>

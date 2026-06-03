@@ -7,7 +7,7 @@
 </script>
 
 <svelte:head>
-	<title>About Myself</title>
+	<title>About</title>
 </svelte:head>
 
 <QuestionAnswer />

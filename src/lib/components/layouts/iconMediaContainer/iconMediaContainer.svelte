@@ -14,7 +14,7 @@
 			<div class="flex h-24 flex-col items-center justify-center gap-2 md:flex-row">
 				<div
 					class={[
-						'flex h-24 w-24 items-center justify-center rounded-[4rem] border p-4 transition-all hover:border-secondary '
+						'flex h-24 w-24 cursor-pointer items-center justify-center rounded-[4rem] border p-4 transition-all hover:border-secondary'
 					]}
 				>
 					<Hoverpop
