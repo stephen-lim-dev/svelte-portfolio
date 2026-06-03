@@ -6,7 +6,7 @@
 </script>
 
 <svelte:head>
-	<title>Feedback For The Site Owner</title>
+	<title>Feedback And Questions</title>
 </svelte:head>
 
 <MessageForm form={data.form} />

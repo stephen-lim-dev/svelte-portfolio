@@ -9,7 +9,7 @@
 </script>
 
 <svelte:head>
-	<title>Landing Page: Stephen's Portfolio</title>
+	<title>Stephen Lim's Portfolio</title>
 </svelte:head>
 
 <!--TODO: Landing page

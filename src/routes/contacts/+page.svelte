@@ -7,6 +7,7 @@
 	import * as HoverCard from '$lib/components/ui/hover-card';
 	import * as Avatar from '$lib/components/ui/avatar';
 	import { MediaQuery } from 'svelte/reactivity';
+	import Hoverpop from '$lib/components/layouts/iconClickInteractions/hoverpop.svelte';
 
 	let { data } = $props();
 	let hasMouse = new MediaQuery('(hover: hover) and (pointer: fine)');
@@ -33,7 +34,7 @@
 </script>
 
 <svelte:head>
-	<title>Contact Details</title>
+	<title>Where To Contact</title>
 </svelte:head>
 
 <PrimaryContacts />
@@ -54,51 +55,22 @@
 			</Table.Row>
 		</Table.Header>
 		<Table.Body>
-			{#each data.media as contacts}
+			{#each data.media as { media_name, media_desc, media_logo, media_url, extra, category }}
 				<Table.Row class="[&>td]:border">
 					<Table.Cell>
-						{contacts.media_name}
+						{media_name}
 					</Table.Cell>
-					<Table.Cell class="bg-foreground/30">
-						{#if hasMouse.current === true}
-							<HoverCard.Root>
-								<HoverCard.Trigger target="_blank" class="h-8 w-1/3">
-									<img src={contacts.extra} alt="" srcset="" class="m-auto h-12" />
-								</HoverCard.Trigger>
-								<HoverCard.Content>
-									<div class="flex justify-between space-x-4">
-										<Avatar.Root>
-											<Avatar.Image src={contacts.media_logo} />
-											<Avatar.Fallback>ML</Avatar.Fallback>
-										</Avatar.Root>
-										<div class="space-y-1">
-											<h4 class="text-sm font-semibold">{contacts.media_name}</h4>
-											<p class="text-sm">{contacts.media_desc}</p>
-											<a href={contacts.media_url} class="underline">Visit site &rarr;</a>
-										</div>
-									</div>
-								</HoverCard.Content>
-							</HoverCard.Root>
-						{:else}
-							<Popover.Root>
-								<Popover.Trigger class="">
-									<img src={contacts.extra} alt="" srcset="" class="mx-auto h-8" />
-								</Popover.Trigger>
-								<Popover.Content>
-									<div class="flex flex-col justify-between space-x-4">
-										<Avatar.Root>
-											<Avatar.Image src={contacts.media_logo} />
-											<Avatar.Fallback>ML</Avatar.Fallback>
-										</Avatar.Root>
-										<div class="space-y-1">
-											<h4 class="text-sm font-semibold">{contacts.media_name}</h4>
-											<p class="text-sm">{contacts.media_desc}</p>
-											<a href={contacts.media_url} class="self-end underline">Visit site &rarr;</a>
-										</div>
-									</div>
-								</Popover.Content>
-							</Popover.Root>
-						{/if}
+					<Table.Cell class="max-h-16">
+						<Hoverpop
+							{media_name}
+							{media_desc}
+							{media_logo}
+							{media_url}
+							{extra}
+							{category}
+							useExtra
+							darkInvert
+						/>
 					</Table.Cell>
 				</Table.Row>
 			{/each}
