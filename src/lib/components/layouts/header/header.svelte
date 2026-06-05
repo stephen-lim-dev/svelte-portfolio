@@ -18,7 +18,8 @@
 		{ title: 'Home', url: '/' },
 		{ title: 'About', url: '/about' },
 		{ title: 'Contacts', url: '/contacts' },
-		{ title: 'Ask', url: '/ask' }
+		{ title: 'Ask', url: '/ask' },
+		{ title: 'Blogs', url: '/blog' }
 	];
 
 	let hasMouse = new MediaQuery('(hover: hover) and (pointer: fine)');

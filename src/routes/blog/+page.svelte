@@ -8,7 +8,9 @@
 	import FoldVertical from '@lucide/svelte/icons/fold-vertical';
 	import { MediaQuery } from 'svelte/reactivity';
 	import Checkbox from '$lib/components/ui/checkbox/checkbox.svelte';
-	import { array } from 'zod';
+	import Input from '$lib/components/ui/input/input.svelte';
+	import Button from '$lib/components/ui/button/button.svelte';
+	import * as Popover from '$lib/components/ui/popover';
 
 	let { data }: PageProps = $props();
 
@@ -67,6 +69,8 @@
 			return blog.categories.some((cat: any) => selectedCat.includes(cat));
 		})
 	);
+
+	let code = $state('');
 </script>
 
 <svelte:head>
@@ -85,31 +89,24 @@
 	<!-- A 2-column CSS Grid: 1 column for the sidebar, 3 for the main content -->
 	<div class="grid grid-cols-1 gap-8 pr-4 md:grid-cols-4">
 		<!-- Left: Sidebar / Category Sort -->
-		<aside class="border-r-none col-span-1 pl-4 md:border-r md:px-4">
-			<!-- // Step 1: Iterate over available categories using an #each block here -->
-			<details class="cursor-pointer rounded-2xl border-y p-4" bind:open={isOpen}>
-				<summary class="list-none">
-					<h2
-						class=" border-y-0 p-2 text-lg font-semibold transition-all duration-300 hover:bg-accent md:border-y"
-					>
-						{#if !isOpen}
-							<UnfoldVertical class="inline" />
-						{:else}
-							<FoldVertical class="inline" />
-						{/if}
-						Sort by category:
-					</h2>
-					<Separator class="my-4"></Separator>
-				</summary>
 
-				<ul class="flex flex-col items-start space-y-2 text-muted-foreground">
+		<aside class="border-r-none col-span-1 pl-4 md:border-r md:px-4">
+			<div class="my-2 flex flex-col">
+				<p class="text-sm text-muted-foreground">Have an article code? Access it here.</p>
+				<Input class="my-2 rounded-lg!" bind:value={code} maxlength={14}></Input>
+				<a href="/blog/private/{code}" class="self-center md:self-end">
+					<Button class="rounded-lg!">Submit Code</Button>
+				</a>
+			</div>
+			<!-- // Step 1: Iterate over available categories using an #each block here -->
+			{#if hasMouse.current}
+				<h2 class="border-y p-2 text-lg font-semibold transition-all duration-300">
+					<UnfoldVertical class="inline" />
+					Sort by category:
+				</h2>
+				<ul class="my-2 flex flex-col items-start space-y-2 text-muted-foreground">
 					{#each categories as cat}
 						<label>
-							<!-- <input
-								type="checkbox"
-								bind:group={selectedCat}
-								value={cat}
-							/> -->
 							<Checkbox
 								id={cat}
 								value={cat}
@@ -131,11 +128,49 @@
 						</label>
 					{/each}
 				</ul>
-			</details>
+			{:else}
+				<Popover.Root>
+					<Popover.Trigger class="rounded-2xl border">
+						<h2
+							class="border-y-0 p-2 text-lg font-semibold transition-all duration-300 hover:bg-accent"
+						>
+							Sort by Category
+						</h2>
+					</Popover.Trigger>
+					<Popover.Content>
+						<ul class="my-2 flex flex-col items-start space-y-2 text-muted-foreground">
+							{#each categories as cat}
+								<label
+									class="transition-color h-8 w-full rounded-2xl border text-center align-text-bottom duration-150 has-data-[state=checked]:bg-primary has-data-[state=checked]:[&>span]:text-background"
+								>
+									<Checkbox
+										id={cat}
+										value={cat}
+										checked={selectedCat.includes(cat)}
+										onCheckedChange={(isChecked) => {
+											if (isChecked) {
+												selectedCat.push(cat);
+											} else {
+												selectedCat = selectedCat.filter((c) => c !== cat);
+											}
+										}}
+										class="hidden transition-all"
+									></Checkbox>
+									<span
+										class="text-lg leading-none text-foreground peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+									>
+										{cat}
+									</span>
+								</label>
+							{/each}
+						</ul>
+					</Popover.Content>
+				</Popover.Root>
+			{/if}
 		</aside>
 
 		<!-- Right: Blog Entries -->
-		<main class="flex max-h-screen flex-col gap-4 overflow-y-scroll pl-4 md:col-span-3 md:pl-0">
+		<main class="flex max-h-screen flex-col gap-4 pr-0 pl-4 md:col-span-3 md:pr-8 md:pl-0">
 			<!-- // Step 2: Render your blog entry components or cards here based on the selected category -->
 			{#each filteredBlog as blogpost}
 				<a href="/blog/{blogpost.slug}">
@@ -144,14 +179,15 @@
 					>
 						<div class="relative h-auto w-full">
 							<img
-								src={blogpost.preview_image}
+								src={blogpost.preview_image ??
+									'https://res.cloudinary.com/drpcsj6cb/image/upload/t_page_optimize_image/samples/landscapes/nature-mountains.jpg'}
 								alt="Banner image for {blogpost.blog_title}"
 								class="absolute inset-0 h-full w-full object-cover"
 							/>
 							<div class="absolute inset-0 bg-linear-to-r from-card to-transparent"></div>
 						</div>
 						<div class="relative z-10 w-full p-4">
-							<h3 class="text-xl font-bold">
+							<h3 class="text-md font-bold md:text-xl">
 								<SvelteMarkdown source={blogpost.blog_title}></SvelteMarkdown>
 							</h3>
 							<div class="text-xs text-muted-foreground md:text-sm">

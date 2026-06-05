@@ -3,8 +3,7 @@ import { supabase } from '$lib/deployment/supabaseClient';
 
 export const load = (async () => {
     const tagsPromise = supabase.from('unique_tags').select('tags');
-    const previewPromise = supabase.from('blog_content').select('slug, blog_title, blog_short_desc, categories, preview_image').eq('isHidden', false);
-
+    const previewPromise = supabase.from('blog_content').select('slug, blog_title, blog_short_desc, categories, preview_image').is('private_code', null);
 
     const [tagsResponse, previewResponse] = await Promise.all([
         tagsPromise, previewPromise
