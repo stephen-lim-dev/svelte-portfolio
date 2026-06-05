@@ -9,14 +9,18 @@
 	import * as HoverCard from '$lib/components/ui/hover-card';
 	import * as Popover from '$lib/components/ui/popover';
 	import * as Avatar from '$lib/components/ui/avatar';
+	import Hoverpop from '$lib/components/layouts/iconClickInteractions/hoverpop.svelte';
+	import IconMediaContainer from '$lib/components/layouts/iconMediaContainer/iconMediaContainer.svelte';
 
 	let { data } = $props();
 
 	let hasMouse = new MediaQuery('(hover: hover) and (pointer: fine)');
 	//basically media query for interactions, if person has mouse, output true
 
-	let fetchedGameData = data.filter((game) => game.category === 'Game');
-	let fetchedInterestsData = data.filter((interest) => interest.category === 'Interest');
+	let fetchedGameData = $derived(data.filter((game: any) => game.category === 'Game'));
+	let fetchedInterestsData = $derived(
+		data.filter((interest: any) => interest.category === 'Interest')
+	);
 </script>
 
 <Section class=" flex-row items-center justify-center gap-2 border-y md:text-center!">
@@ -68,26 +72,10 @@
 	for it to come with as much relief for me and others as possible.
 </Banner>
 <Separator></Separator>
-<Section>
-	<h1 class="self-center pt-8 text-xl font-bold tracking-tight text-foreground md:ps-12">
-		The Things I <span class="text-secondary">Game</span> With, In No Particular Order
-	</h1>
-	<div class="mx-16 flex grow flex-wrap justify-center gap-8 md:gap-4">
-		{#each fetchedGameData as gamelings}
-			<div class="flex h-24 flex-col items-center justify-center gap-2 md:flex-row">
-				<a href={gamelings.media_url}>
-					<div class={['flex h-24 w-24 items-center justify-center rounded-[4rem] border p-4']}>
-						<img
-							src={gamelings.media_logo}
-							class="bg-backgound h-16 w-16 object-contain shadow-sm"
-							alt=""
-						/>
-					</div>
-				</a>
-			</div>
-		{/each}
-	</div>
-</Section>
+<IconMediaContainer
+	displayText="The Things I <span style=color:var(--secondary);text-decoration:underline;>Game</span> With (In No Particular Order)"
+	data={fetchedGameData}
+/>
 <Separator></Separator>
 <Section class="items-center">
 	<h1 class="pt-8 text-xl font-bold tracking-tight text-foreground md:ps-12">
@@ -105,51 +93,13 @@
 			</Table.Row>
 		</Table.Header>
 		<Table.Body>
-			{#each fetchedInterestsData as interests}
+			{#each fetchedInterestsData as { media_name, media_url, media_desc, media_logo, extra = '', category }}
 				<Table.Row class="[&>td]:border">
 					<Table.Cell>
-						{interests.media_name}
+						{media_name}
 					</Table.Cell>
 					<Table.Cell>
-						{#if hasMouse.current === true}
-							<HoverCard.Root>
-								<HoverCard.Trigger target="_blank" class="w-1/3">
-									<img src={interests.extra} alt="" srcset="" class="m-auto max-h-48" />
-								</HoverCard.Trigger>
-								<HoverCard.Content>
-									<div class="flex justify-between space-x-4">
-										<Avatar.Root>
-											<Avatar.Image src={interests.media_logo} />
-											<Avatar.Fallback>ML</Avatar.Fallback>
-										</Avatar.Root>
-										<div class="space-y-1">
-											<h4 class="text-sm font-semibold">{interests.media_name}</h4>
-											<p class="text-sm">{interests.media_desc}</p>
-											<a href={interests.media_url} class="underline">Visit site &rarr;</a>
-										</div>
-									</div>
-								</HoverCard.Content>
-							</HoverCard.Root>
-						{:else}
-							<Popover.Root>
-								<Popover.Trigger class="">
-									<img src={interests.extra} alt="" srcset="" class="m-auto" />
-								</Popover.Trigger>
-								<Popover.Content>
-									<div class="flex flex-col justify-between space-x-4">
-										<Avatar.Root>
-											<Avatar.Image src={interests.media_logo} />
-											<Avatar.Fallback>ML</Avatar.Fallback>
-										</Avatar.Root>
-										<div class="space-y-1">
-											<h4 class="text-sm font-semibold">{interests.media_name}</h4>
-											<p class="text-sm">{interests.media_desc}</p>
-											<a href={interests.media_url} class="self-end underline">Visit site &rarr;</a>
-										</div>
-									</div>
-								</Popover.Content>
-							</Popover.Root>
-						{/if}
+						<Hoverpop {media_name} {media_url} {media_desc} {media_logo} {extra} {category} />
 					</Table.Cell>
 				</Table.Row>
 			{/each}

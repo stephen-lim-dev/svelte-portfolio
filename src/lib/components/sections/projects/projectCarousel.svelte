@@ -29,7 +29,7 @@
 				<Carousel.Item class="basis-xs pl-4 md:basis-md">
 					<a href="/projects/{projectInfo.id}">
 						<Card.Root
-							class="flex h-full w-72 flex-col overflow-hidden transition-colors hover:border-primary md:w-96"
+							class="flex h-full w-72 flex-col overflow-hidden border transition-colors hover:border-primary md:w-96"
 						>
 							<Card.Content class="flex flex-col items-start gap-2 pt-4">
 								<div

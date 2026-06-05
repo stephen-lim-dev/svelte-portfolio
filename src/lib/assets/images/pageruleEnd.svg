@@ -45,7 +45,7 @@
 <flowRoot id="flowRoot4136" xml:space="preserve" style="font-size:35px;font-family:Nationalyze;fill-rule:evenodd;fill:#cf3045;text-anchor:middle;font-weight:100;line-height:125%;text-align:center"><flowRegion id="flowRegion4138"><rect id="rect4140" y="260.93" width="637.14" x="17.143" height="262.86"/></flowRegion><flowPara id="flowPara4142"/></flowRoot>
 <flowRoot id="flowRoot4144" xml:space="preserve" style="font-size:35px;font-family:Nationalyze;fill-rule:evenodd;fill:#cf3045;text-anchor:middle;font-weight:100;line-height:125%;text-align:center"><flowRegion id="flowRegion4146"><rect id="rect4148" y="169.51" width="460" x="414.29" height="325.71"/></flowRegion><flowPara id="flowPara4150"/></flowRoot>
 <flowRoot id="flowRoot4152" xml:space="preserve" style="font-size:35px;font-family:&apos;NK57 Monospace&apos;;fill-rule:evenodd;fill:#cf3045;text-anchor:middle;line-height:125%;text-align:center"><flowRegion id="flowRegion4154"><rect id="rect4156" height="262.86" width="625.71" y="346.65" x="57.143"/></flowRegion><flowPara id="flowPara4158"/></flowRoot>
-<g id="text4160" style="font-size:12.5px;font-family:&apos;NK57 Monospace&apos;;fill-rule:evenodd;fill:#000000;text-anchor:middle;line-height:125%;text-align:center" transform="translate(-44.954 392.76)">
+<g id="text4160" style="font-size:12.5px;font-family:&apos;NK57 Monospace&apos;;fill-rule:evenodd;fill:currentColor;text-anchor:middle;line-height:125%;text-align:center" transform="translate(-44.954 392.76)">
 <title id="title4686">ASCII Header  --  by Arvin61r58</title>
 <path id="path4181" d="m90.831 109.01v0.85h-8.4625v-0.85h8.4625z"/>
 <path id="path4183" d="m99.303 109.01v0.85h-8.4625v-0.85h8.4625z"/>
@@ -293,3 +293,4 @@
 </g>
 </g>
 </svg>
+<!-- Edits made to conform to site -->
